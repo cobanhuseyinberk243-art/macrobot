@@ -1,21 +1,25 @@
 {
     "geode": "5.11.2",
-    "gd": {
-        "win": "*",
-        "android": "*"
-    },
+    "gd": { "win": "*", "android": "*" },
     "id": "benim.macrobot",
     "name": "Macro Bot",
-    "version": "v1.0.0",
+    "version": "v1.1.0",
     "developer": "ben",
-    "description": "Kaydet ve oynat macro botu",
+    "description": "Kaydet, oynat ve auto bot",
     "settings": {
         "mode": {
             "type": "string",
             "name": "Mod",
-            "description": "off: kapali, record: kayit, play: oynat",
             "default": "off",
-            "one-of": ["off", "record", "play"]
+            "one-of": ["off", "record", "play", "auto"]
+        },
+        "jump-lead": {
+            "type": "float",
+            "name": "Atlama mesafesi",
+            "description": "Kucuk deger gec atlar, buyuk deger erken atlar",
+            "default": 0.15,
+            "min": 0.05,
+            "max": 0.4
         }
     }
 }
