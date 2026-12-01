@@ -16,7 +16,6 @@ jobs:
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          bin-artifact: Android64
           combine: true
           target: Android64
 
