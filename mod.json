@@ -1,0 +1,21 @@
+{
+    "geode": "4.0.1",
+    "gd": {
+        "win": "*",
+        "android": "*"
+    },
+    "id": "benim.macrobot",
+    "name": "Macro Bot",
+    "version": "v1.0.0",
+    "developer": "ben",
+    "description": "Kaydet ve oynat macro botu",
+    "settings": {
+        "mode": {
+            "type": "string",
+            "name": "Mod",
+            "description": "off: kapali, record: kayit, play: oynat",
+            "default": "off",
+            "one-of": ["off", "record", "play"]
+        }
+    }
+}
