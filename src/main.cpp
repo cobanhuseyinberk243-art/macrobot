@@ -65,16 +65,16 @@ class $modify(MyPlayLayer, PlayLayer) {
 };
 
 class $modify(MyBaseLayer, GJBaseGameLayer) {
-    void processCommands(float dt) {
-        if (getMode() == "play") {
+    void processCommands(float dt, bool isHalfTick, bool isLastTick) {
+        if (!isHalfTick && getMode() == "play") {
             while (g_idx < g_macro.size() && g_macro[g_idx].frame <= g_frame) {
                 auto& a = g_macro[g_idx++];
                 // Orijinal fonksiyonu cagirir, hook'a takilmaz
                 GJBaseGameLayer::handleButton(a.down, a.button, a.p1);
             }
         }
-        GJBaseGameLayer::processCommands(dt);
-        g_frame++;
+        GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
+        if (!isHalfTick) g_frame++;
     }
 
     void handleButton(bool down, int button, bool p1) {
